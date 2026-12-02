@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site_name }}</title>
+</head>
+<body>
+    <h1>projects</h1>
+    {% for project in projects %}
+        <article>
+            <h2>
+               <a href="{{ url_for('projects.project_detail', slug=project.slug) }}">{{ project.title }}</a>
+            </h2>
+            <p>{{ project.description }}</p>
+            <small>{{ project.date }}</small>
+        </article>
+    {% endfor %}
+</body>
+</html>
