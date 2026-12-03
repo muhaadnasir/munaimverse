@@ -1,9 +1,76 @@
-<title>{{ site_name }}</title>
 
-<article>
-    <h1>{{ post.title}}</h1>
-    <p>{{ post.date }}</p>
-    <div class="blog-content">
-        {{ content | safe }}
-    </div>
-</article>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ post.title }} | Munaimverse</title>
+
+    <meta name="description" content="{{ post.description }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/content.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="/" class="logo">MUNAIMVERSE</a>
+
+        <nav class="site-nav">
+            <a href="/">Home</a>
+            <a href="{{ url_for('projects.projects') }}">Projects</a>
+            <a href="{{ url_for('blogs.blogs') }}" class="active">Blogs</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        <a href="{{ url_for('blogs.blogs') }}" class="back-link">
+            &larr; Back to blogs
+        </a>
+
+        <article>
+
+            <header class="detail-header">
+
+                <p class="eyebrow">
+                    {{ post.category }}
+                </p>
+
+                <h1>{{ post.title }}</h1>
+
+                <p class="detail-description">
+                    {{ post.description }}
+                </p>
+
+                <p class="detail-meta">
+                    <time>{{ post.date }}</time>
+                    &nbsp; | &nbsp; By Muhammad Nasir Ibrahim
+                </p>
+
+            </header>
+
+            <section class="detail-content">
+                {{ content | safe }}
+            </section>
+
+            <footer class="detail-footer">
+
+                <a href="{{ url_for('blogs.blogs') }}" class="read-link">
+                    &larr; Back to all articles
+                </a>
+
+            </footer>
+
+        </article>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Munaimverse. Built by Muhammad Nasir Ibrahim.</p>
+    </footer>
+
+</body>
+</html>

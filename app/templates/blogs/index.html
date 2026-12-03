@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blogs | Munaimverse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/content.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="/" class="logo">MUNAIMVERSE</a>
+
+        <nav class="site-nav">
+            <a href="/">Home</a>
+            <a href="{{ url_for('projects.projects') }}">Projects</a>
+            <a href="{{ url_for('blogs.blogs') }}" class="active">Blogs</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        <section class="page-intro">
+            <p class="eyebrow">THOUGHTS & IDEAS</p>
+
+            <h1>Blogs.</h1>
+
+            <p>
+                Notes, experiences, lessons and thoughts about technology,
+                programming, creativity and the journey of learning.
+            </p>
+        </section>
+
+        <section class="content-grid">
+
+            {% for post in posts %}
+
+                <article class="content-card">
+
+                    <p class="card-category">
+                        {{ post.category }}
+                    </p>
+
+                    <h2>{{ post.title }}</h2>
+
+                    <p>{{ post.description }}</p>
+
+                    <div class="card-meta">
+                        <time>{{ post.date }}</time>
+                    </div>
+
+                    <a class="read-link"
+                       href="{{ url_for('blogs.blog_detail', slug=post.slug) }}">
+                        Read article &rarr;
+                    </a>
+
+                </article>
+
+            {% else %}
+
+                <p class="empty-state">
+                    No articles published yet. Come back later.
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Munaimverse. Built by Muhammad Nasir Ibrahim.</p>
+    </footer>
+
+</body>
+</html>

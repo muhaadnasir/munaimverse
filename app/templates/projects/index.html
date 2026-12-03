@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | Munaimverse</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/content.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="/" class="logo">MUNAIMVERSE</a>
+
+        <nav class="site-nav">
+            <a href="/">Home</a>
+            <a href="{{ url_for('projects.projects') }}" class="active">Projects</a>
+            <a href="{{ url_for('blogs.blogs') }}">Blogs</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        <section class="page-intro">
+            <p class="eyebrow">WHAT I'VE BUILT</p>
+
+            <h1>Projects.</h1>
+
+            <p>
+                A collection of things I've built, experiments I've explored,
+                and ideas I've brought to life.
+            </p>
+        </section>
+
+        <section class="content-grid">
+
+            {% for project in projects %}
+
+                <article class="content-card">
+
+                    <p class="card-category">
+                        {{ project.category }}
+                    </p>
+
+                    <h2>{{ project.title }}</h2>
+
+                    <p>{{ project.description }}</p>
+
+                    <div class="card-meta">
+                        <span>{{ project.date }}</span>
+
+                        {% if project.status %}
+                            &nbsp; | &nbsp; {{ project.status }}
+                        {% endif %}
+                    </div>
+
+                    <a class="read-link"
+                       href="{{ url_for('projects.project_detail', slug=project.slug) }}">
+                        Explore project &rarr;
+                    </a>
+
+                </article>
+
+            {% else %}
+
+                <p class="empty-state">
+                    No projects published yet. Check back soon.
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Munaimverse. Built by Muhammad Nasir Ibrahim.</p>
+    </footer>
+
+</body>
+</html>

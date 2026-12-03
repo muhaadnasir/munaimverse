@@ -19,7 +19,7 @@ def projects():
             "date": project.metadata.get("date", ""),
             "description": project.metadata.get("description", "")
         })
-    return render_template("projects/project.html", projects=projects, site_name="Munaimverse")
+    return render_template("projects/index.html", projects=projects, site_name="Munaimverse")
 
 @projects_bp.route("/<slug>")
 def project_detail(slug):
@@ -32,7 +32,7 @@ def project_detail(slug):
         extensions=["fenced_code", "tables"]
         )
     return render_template(
-        "projects/project_detail.html",
+        "projects/project.html",
         project=project.metadata,
         content=content,
         site_name="Munaimverse"

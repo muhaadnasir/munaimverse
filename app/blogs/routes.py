@@ -18,7 +18,7 @@ def blogs():
             "date": post.metadata.get("date", ""),
             "description": post.metadata.get("description", "")
         })
-    return render_template("blogs/blogs.html", posts=posts, site_name="Munaimverse")
+    return render_template("blogs/index.html", posts=posts, site_name="Munaimverse")
 
 @blogs_bp.route("/<slug>")
 def blog_detail(slug):
