@@ -1,0 +1,113 @@
+header {
+    margin-bottom: 4rem;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 21px;
+}
+
+.navbar a {
+    position: relative;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 10px;
+    transition: 0.25s ease;
+}
+
+
+/* Tooltip */
+.navbar a::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translate(-50%, -5px);
+
+    background: #141a2a;
+    color: #f8fafc;
+    padding: 5px 10px;
+    border-radius: 6px;
+
+    font-size: 12px;
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+    pointer-events: none;
+}
+
+.navbar a:hover::after,
+.navbar a:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    color: #7c5cff;
+    background: #141a2a;
+    transform: translateY(-2px);
+}
+
+.navbar svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+}
+
+.navbar a:hover svg {
+    animation: icon-pop 0.4s ease;
+}
+
+
+.navbar a {
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 10px;
+    transition: color 0.3s ease, background 0.3s ease,
+                transform 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #7c5cff;
+    background: #141a2a;
+}
+
+.navbar a:hover svg {
+    animation: icon-pop 0.4s ease;
+}
+
+.navbar svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+}
+
+@keyframes icon-pop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
