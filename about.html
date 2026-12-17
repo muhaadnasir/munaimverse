@@ -6,17 +6,34 @@
     <title>MunaimVerse</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/navbar.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <div id="header"></div>
+    <header>
+        <nav class="navbar" aria-label="Primary Navigation">
+            <a href="index.html" data-page="home" data-tooltip="Home">
+                <i data-lucide="house"></i>
+            </a>
+            <a href="about.html" data-page="about" data-tooltip="About">
+                <i data-lucide="user-round"></i>
+            </a>
+            <a href="project.html" data-page="projects" data-tooltip="Projects">
+                <i data-lucide="code"></i>
+            </a>
+            <a href="blogs.html" data-page="blogs" data-tooltip="Blogs">
+                <i data-lucide="notebook-pen"></i>
+            </a>
+            <a href="art-library.html" data-page="art-library" data-tooltip="Art library">
+                <i data-lucide="palette"></i>
+            </a>
+        </nav>
+    </header>
     <main>
         <h1>Hello</h1>
         <p>
             I'm Muhammad nasir ibrahim, thougth i go by Munaim
         </p>
         <div class="img">
-            <img src="assets/meA.png" alt="My ">
+            <img src="assets/meA.png" alt="Portrait of Muhammad Nasir Ibrahim">
         </div>
         <p>
             I'm a computer Science student with a growing interest in software development and technology.
@@ -34,6 +51,12 @@
             things I'm building, thoughts worth writing, and whatever else i find interesting .
         </p>
     </main>
-    <script type="module" src="js/about.js"></script>
+
+    <footer>
+        <p>MunaimVerse</p>
+        <p>&copy; <span id="year"></span> Muhammad Nasir Ibrahim. All rights reserved.</p>
+    </footer>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/navigation.js"></script>
 </body>
 </html>
