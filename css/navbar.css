@@ -7,28 +7,32 @@ header {
     align-items: center;
 }
 
-.navbar {
-    width: 220px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 21px;
-    background: #7c5cff;
-    padding: 30px;
-    border-radius: 25px;
+.navbar{
+  position: fixed;
+  left: 50%;
+  top: max(0.75rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 1rem), 480px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0.55rem 0.25rem;
+  background: var(--dock-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
 }
 
-.navbar a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    border-radius: 10px;
-    color: #141a2a;
-    transition: color 0.3s ease,
-                background 0.3s ease,
-                transform 0.3s ease;
+.navbar a{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  text-decoration: none;
+  font-size: 0.8rem;
 }
 
 /* Icons */
