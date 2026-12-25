@@ -8,13 +8,13 @@ header {
 }
 
 .navbar {
-    position: fixed;
+    width: 220px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 21px;
     background: #7c5cff;
-    padding: 20px;
+    padding: 30px;
     border-radius: 25px;
 }
 
