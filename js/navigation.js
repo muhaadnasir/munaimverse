@@ -1,18 +1,26 @@
-const currentPage = location.pathname.split("/").pop().replace(".html", "");
+const rawSegment = window.location.pathname.split("/").pop() || "index";
+const currentPage = rawSegment.replace(/\.html$/, "");
+
 const pageMap = {
-    "/":"home",
-    "index": "home",
-    "about": "about",
-    "projects": "projects",
-    "blogs": "blogs",
-    "art-library": "art-library"
+    index: "home",
+    about: "about",
+    projects: "projects",
+    blogs: "blogs",
+    "art-library": "art-library",
 };
 
-document.querySelectorAll(".navbar a").forEach(link => {
-    if (link.dataset.page === pageMap[currentPage]) {
-        link.classList.add("active");
+const activePage = pageMap[currentPage];
+
+document.querySelectorAll(".navbar a").forEach((link) => {
+    const isActive = link.dataset.page === activePage;
+    link.classList.toggle("active", isActive);
+    if (isActive) {
         link.setAttribute("aria-current", "page");
+    } else {
+        link.removeAttribute("aria-current");
     }
 });
 
-lucide.createIcons();
+if (window.lucide) {
+    lucide.createIcons();
+}
