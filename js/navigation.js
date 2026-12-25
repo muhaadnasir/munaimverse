@@ -1,5 +1,6 @@
 const currentPage = location.pathname.split("/").pop().replace(".html", "");
 const pageMap = {
+    "/":"home",
     "index": "home",
     "about": "about",
     "projects": "projects",
