@@ -14,7 +14,7 @@ header {
   transform: translateX(-50%);
   width: min(calc(100% - 1rem), 480px);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding: 0.55rem 0.25rem;
   background: var(--dock-bg);
   backdrop-filter: blur(16px);
